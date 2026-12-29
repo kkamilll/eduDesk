@@ -21,6 +21,8 @@ System szkolny: dziennik ocen, frekwencja, plan lekcji, terminarz i ogłoszenia.
 - Nauczyciel przedmiotu widzi tylko swój przedmiot, wychowawca wszystkie oceny swojej klasy.
 - Zmiana planu lub nauczyciela nie usuwa ocen ani frekwencji.
 
+Import z CSV, semestry i liczenie średniej: [docs/zasady.md](docs/zasady.md).
+
 ## Uruchomienie
 
 Wymaga Node.js 24.
@@ -31,7 +33,11 @@ npm run build
 npm start    # http://127.0.0.1:3002
 ```
 
-Praca nad kodem: `npm run dev:server` i `npm run dev:client` w dwóch terminalach (http://localhost:5174). Testy API, bezpieczeństwa i demo: `npm test`. Budowanie demo do katalogu `dist-demo/`: `npm run build:demo`.
+| Komenda | Opis |
+| --- | --- |
+| `npm run dev:server` i `npm run dev:client` | Praca nad kodem, w dwóch terminalach (`http://localhost:5174`) |
+| `npm test` | Testy API, bezpieczeństwa i demo |
+| `npm run build:demo` | Buduje demo do katalogu `dist-demo/` |
 
 | Konto demo | E-mail | Hasło |
 | --- | --- | --- |
@@ -44,31 +50,32 @@ Dane demo powstają przy pierwszym uruchomieniu w `server/data/school.db`. Aby z
 
 ## Konfiguracja
 
-Skopiuj `.env.example` do `.env`. Na serwerze ustaw `NODE_ENV=production`, `CLIENT_ORIGIN` (adres HTTPS), `TRUST_PROXY=true`, `COOKIE_SECURE=true` oraz `ADMIN_EMAIL` i `ADMIN_PASSWORD` dla pierwszego konta. Konta demo wtedy nie powstają.
+Skopiuj [`.env.example`](.env.example) do `.env`.
 
-Bez `NODE_ENV=production` serwer działa tylko na `127.0.0.1`, a w produkcji nie uruchomi się bez `CLIENT_ORIGIN` ani na bazie z kontami demo.
+| Zmienna | Opis |
+| --- | --- |
+| `NODE_ENV` | `production` na serwerze; bez tego działają konta demo, tylko na `127.0.0.1` |
+| `CLIENT_ORIGIN` | Adres strony z HTTPS; wymagany w produkcji |
+| `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` | Pierwsze konto administratora w produkcji |
+| `TRUST_PROXY`, `COOKIE_SECURE` | `true` za Nginx lub Caddy z HTTPS |
+| `HOST`, `PORT` | Adres i port nasłuchu |
+| `DB_PATH` | Plik bazy, domyślnie `server/data/school.db` |
+| `SESSION_TTL_HOURS` | Czas sesji w godzinach, domyślnie 12 |
+
+W produkcji serwer nie uruchomi się na bazie z kontami demo.
 
 ## Hosting
 
-GitHub Pages uruchamia tylko demo: dane są w pamięci karty i znikają po odświeżeniu. Demo publikuje się po każdym `git push` do `main`, jeśli w repozytorium ustawiono Settings → Pages → Source: **GitHub Actions**. Prawdziwy dziennik wymaga serwera z Node.js, trwałego dysku na bazę SQLite i HTTPS.
+| | Gdzie | Baza | Co trzeba zrobić |
+| --- | --- | --- | --- |
+| **Teraz** | GitHub Pages (demo) | SQLite w przeglądarce, fikcyjne dane | nic, publikuje się po `git push` |
+| **Teraz** | Na komputerze | SQLite | patrz Uruchomienie |
+| **Może być** | Własny serwer (VPS) | SQLite | Node.js 24, domena i HTTPS (Caddy) |
+| **Może być** | Render, Railway, Fly.io | SQLite | podłączyć repozytorium i płatny trwały dysk |
 
 ## Bezpieczeństwo
 
-Hasła haszowane scryptem, blokada po 5 błędnych próbach, która nie zdradza, czy konto istnieje, limity żądań, sesje po stronie serwera, ochrona CSRF, uprawnienia sprawdzane przy każdym żądaniu, zapytania parametryzowane, nagłówki CSP, dziennik audytu i eksport CSV zabezpieczony przed formułami.
-
-## Import uczniów
-
-Administracja → Konta → Import uczniów. Plik CSV potrzebuje nagłówków `Imię`, `Nazwisko` (albo `Imię i nazwisko`), `E-mail` i `Klasa`; klasy muszą już istnieć. Limit to 500 wierszy. Istniejące adresy są pomijane, a hasła początkowe można pobrać tylko raz, zaraz po imporcie.
-
-Hasło nadane przez administratora (nowe konto, import, reset) trzeba zmienić przy pierwszym logowaniu. Do tego czasu serwer nie udostępnia żadnych danych.
-
-## Zasady
-
-- Semestr 1 trwa od września do stycznia, semestr 2 od lutego do sierpnia.
-- Plus podnosi ocenę o 0,5, minus obniża o 0,25. Średnia z przedmiotu jest ważona.
-- Oceny semestralne i końcowe (1-6) wystawia nauczyciel; średnia jest tylko podpowiedzią. Semestr 2 otwiera się w lutym, a po zmianie roku szkolnego oceny z poprzedniego są zamknięte.
-- Zachowanie (od wzorowego do nagannego) ma te same okresy i nie wlicza się do średniej.
-- Godziny lekcji są w `server/src/utils/school.js`.
+Hasła haszowane scryptem, blokada po 5 błędnych próbach, która nie zdradza, czy konto istnieje, limity żądań, wymuszona zmiana hasła nadanego przez administratora, sesje po stronie serwera, ochrona CSRF, uprawnienia sprawdzane przy każdym żądaniu, zapytania parametryzowane, nagłówki CSP, dziennik audytu i eksport CSV zabezpieczony przed formułami.
 
 ## Budowa
 
@@ -80,6 +87,6 @@ client/demo/   wersja działająca w przeglądarce (GitHub Pages)
 server/        API, baza, testy
 ```
 
-## Autor
+## Autor i licencja
 
-[Kamil](https://github.com/kkamilll)
+[Kamil](https://github.com/kkamilll). Licencja [MIT](LICENSE).

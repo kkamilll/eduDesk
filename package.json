@@ -2,6 +2,7 @@
   "name": "school-system",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "System szkolny: dziennik ocen, frekwencja, plan lekcji (Node.js + Express + SQLite + React)",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install",
