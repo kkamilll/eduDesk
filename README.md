@@ -1,6 +1,6 @@
 # EduDesk
 
-[![Testy](https://github.com/kkamilll/eduDesk/actions/workflows/ci.yml/badge.svg)](https://github.com/kkamilll/eduDesk/actions/workflows/ci.yml)
+[![CI](https://github.com/kkamilll/eduDesk/actions/workflows/ci.yml/badge.svg)](https://github.com/kkamilll/eduDesk/actions/workflows/ci.yml)
 
 System szkolny: dziennik ocen, frekwencja, plan lekcji, terminarz i ogłoszenia.
 
