@@ -70,8 +70,17 @@ W produkcji serwer nie uruchomi się na bazie z kontami demo.
 | --- | --- | --- | --- |
 | **Teraz** | GitHub Pages (demo) | SQLite w przeglądarce, fikcyjne dane | nic, publikuje się po `git push` |
 | **Teraz** | Na komputerze | SQLite | patrz Uruchomienie |
-| **Może być** | Własny serwer (VPS) | SQLite | Node.js 24, domena i HTTPS (Caddy) |
+| **Może być** | Własny serwer (VPS) | SQLite | Docker, domena i HTTPS (Caddy) |
 | **Może być** | Render, Railway, Fly.io | SQLite | podłączyć repozytorium i płatny trwały dysk |
+| **Później** | Kilka serwerów | PostgreSQL, np. Neon lub Supabase | zmiany w kodzie zapytań do bazy |
+
+Uruchomienie na serwerze, po wpisaniu adresu i pierwszego konta w `.env` (baza zostaje w trwałym wolumenie):
+
+```bash
+docker compose up -d --build
+```
+
+Krok po kroku (HTTPS, pierwsze konto, Render, kopie): [docs/hosting.md](docs/hosting.md). Plany: [TODO.md](TODO.md).
 
 ## Bezpieczeństwo
 

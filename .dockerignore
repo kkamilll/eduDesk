@@ -1,0 +1,12 @@
+**/node_modules
+client/dist
+dist-demo
+server/data
+**/*.db
+**/*.db-wal
+**/*.db-shm
+.env
+.env.*
+.git
+.github
+docs

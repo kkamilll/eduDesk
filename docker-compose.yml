@@ -1,0 +1,20 @@
+# Adres strony i pierwsze konto wpisz w pliku .env, patrz docs/hosting.md
+services:
+  edudesk:
+    build: .
+    container_name: edudesk
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3002:3002" # tylko lokalnie; z internetu wchodzi się przez HTTPS (Caddy)
+    environment:
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:?Wpisz w .env adres strony, np. https://dziennik.example.com}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_NAME: ${ADMIN_NAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      TRUST_PROXY: "true"
+      COOKIE_SECURE: "true"
+    volumes:
+      - edudesk_data:/app/data
+
+volumes:
+  edudesk_data:
